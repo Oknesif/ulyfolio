@@ -1,8 +1,8 @@
-/* Kaspersky Marketplace case (Figma node 2022:8440, frame width 950) */
+/* Kaspersky Marketplace case (Figma node 2022:8440, frame width 1280) */
 /* Suisse Screen Trial from the mockup is replaced with Inter */
 
 :root {
-  --content-max: 870px;
+  --content-max: 1200px;
 
   --font-inter: "Inter", system-ui, sans-serif;
 
@@ -28,8 +28,9 @@ body {
 .k-main {
   font-family: var(--font-inter);
   /* Green glow (layer "untitled2 1", color dodge pre-composited on the page background).
-     The 1896 px image is centred 53 px left of the page centre, as in the mockup. */
-  background: url("../img/kaspersky/hero-glow.webp") calc(50% - 53px) 0 / 1896px auto no-repeat;
+     The 1896 px image is centred 422 px from the left edge of the 1280 frame,
+     i.e. 218 px left of the page centre, as in the mockup. */
+  background: url("../img/kaspersky/hero-glow.webp") calc(50% - 218px) 0 / 1896px auto no-repeat;
   padding-bottom: 258.5px;
 }
 
@@ -159,7 +160,8 @@ body {
 
 .k-research {
   display: grid;
-  grid-template-columns: 333fr 417fr;
+  /* The Research Objective box starts 393 px into the column */
+  grid-template-columns: minmax(0, 393px) minmax(0, 417px);
   align-items: start;
   margin-top: 50px;
 }
@@ -256,24 +258,29 @@ body {
   width: 100%;
 }
 
+/* Screenshots keep their mockup sizes and are centred in the column */
 .k-figure--marketplace {
-  width: 71.724%;
-  margin: 92px 0 0 14.138%;
+  width: 624px;
+  max-width: 100%;
+  margin: 92px auto 0;
 }
 
 .k-figure--details {
-  width: 72.356%;
-  margin: 113.5px 0 0 14.138%;
+  width: 629.5px;
+  max-width: 100%;
+  margin: 113.5px auto 0;
 }
 
 .k-figure--licenses {
-  width: 92.126%;
-  margin: 42.5px 0 0 5.172%;
+  width: 801.5px;
+  max-width: 100%;
+  margin: 42.5px auto 0;
 }
 
 .k-figure--card {
-  width: 90.115%;
-  margin: 70.5px 0 0 5.287%;
+  width: 784px;
+  max-width: 100%;
+  margin: 70.5px auto 0;
 }
 
 /* Two overlapping license screens: cards view under the table view */
