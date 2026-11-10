@@ -418,9 +418,10 @@ body {
     display: none;
   }
 
-  /* The visible screenshot (without its baked-in shadow) is as wide as the text */
+  /* The visible screenshot (without its baked-in shadow) is as wide as the text;
+     the shadow never goes wider than the side gutter (no sideways scroll at 570–767 px) */
   .k-figure > .k-frame {
-    margin: calc(-1 * var(--k-shot-shadow));
+    margin: max(-1 * var(--k-shot-shadow), -1 * var(--gutter));
   }
 
   .k-marker,
@@ -552,7 +553,7 @@ body {
     position: relative;
     inset: auto;
     width: auto;
-    margin: calc(-1 * var(--k-shot-shadow));
+    margin: max(-1 * var(--k-shot-shadow), -1 * var(--gutter));
   }
 
   .k-licenses-title,
