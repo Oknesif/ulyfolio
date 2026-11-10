@@ -1,7 +1,9 @@
-/* OZON case study (Figma node 2123:52789, frame width 1024) */
+/* OZON case study (Figma node 2123:52789, frame width 1024).
+   Widened to the 1200 px column of the other pages; there is no 1280 mockup,
+   text blocks keep their mockup widths, side notes and the preview sit at the right edge. */
 
 :root {
-  --content-max: 944px;
+  --content-max: 1200px;
 
   --font-homenaje: "Homenaje", "Arial Narrow", sans-serif;
   --font-inter: "Inter", system-ui, sans-serif;
