@@ -317,15 +317,13 @@
 }
 
 .e-ill--4 {
-  /* The frame is 1249×864; the bottom 21 px (table rows) are cropped
-     to give the same 1280×864 proportions as the other three */
-  --fw: 1249;
-  --fh: 843;
+  /* The Figma frame is 1249 wide; the screenshot is exported at 1280
+     like the other three (the right screen continues past 1249) */
   /* The right screen starts after its 4 px black border at x = 339 */
   --clip-x: 343;
-  --clip-w: 906;
+  --clip-w: 937;
   --lx: 99; --ly: 229; --lw: 547; --lh: 500;
-  --lx-open: -637.5; --ly-open: -531; --ld-open: 2020;
+  --lx-open: -663.5; --ly-open: -557; --ld-open: 2072;
   --ax: 133.1; --ay: 500.2;
   --cx: 743; --cy: 78; --cw: 485;
 }
