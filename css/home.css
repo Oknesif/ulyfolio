@@ -1,10 +1,12 @@
-/* Home page (Figma node 2101:50179, frame width 1280) */
+/* Home page (Figma node 2236:32409, frame width 1280) */
 
 :root {
   --content-max: 1200px;
 
-  --home-hero-gradient: linear-gradient(136.73deg, #d3f8ff 0%, #e0e1fe 51.671%, #f1d6ff 103.43%);
+  --home-hero-gradient: linear-gradient(113.92deg, #d4f7ff 21.455%, #eed8fe 114.64%);
   --home-ozon-link: #0c39d7;
+  --home-energotronika-link: #1d4b8d;
+  --home-card-shadow: 0 4px 40px rgba(0, 0, 0, 0.16);
   --home-kaspersky-text: #d7d7d7;
   --home-kaspersky-accent: #fbfbfb;
   --home-kaspersky-link: #22e0bd;
@@ -15,18 +17,9 @@
 /* Hero */
 
 .hero {
-  /* In the mockup the gradient box is 2221 px wide and shifted 25.5 px right of the page centre */
-  background: var(--home-hero-gradient) calc(50% + 25.5px) 0 / 2221px 100% no-repeat;
-  background-color: #e0e1fe;
-  /* 69 (header offset) + 24 (header) + 140 (gap) */
-  padding-block: 233px 61px;
-}
-
-@media (min-width: 2222px) {
-  .hero {
-    background-size: 100% 100%;
-    background-position: 0 0;
-  }
+  background: #e1e8fe var(--home-hero-gradient);
+  /* 40 (header offset) + 24 (header) + 158 (gap) */
+  padding-block: 222px 80px;
 }
 
 .hero__inner {
@@ -44,7 +37,7 @@
 }
 
 .hero__slogan {
-  max-width: 791px;
+  max-width: 914px;
   font-family: var(--font-lora);
   font-style: italic;
   font-weight: 400;
@@ -53,7 +46,7 @@
 }
 
 .hero__bio {
-  max-width: 486px;
+  max-width: 558px;
   font-size: 20px;
   line-height: 28px;
 }
@@ -176,6 +169,41 @@
   margin: 11.36% 0 0 -10.85%;
 }
 
+/* Energotronika: text on the left, screenshot centred vertically on the right */
+
+.case--energotronika {
+  padding-block: 80px 120px;
+}
+
+.case--energotronika .case__inner {
+  align-items: center;
+  gap: 20px;
+  min-height: 493px;
+}
+
+.case--energotronika .case__text {
+  flex: 1 1 0;
+  align-self: flex-start;
+}
+
+.case--energotronika .case__metrics {
+  white-space: normal;
+}
+
+.case--energotronika .case__link {
+  color: var(--home-energotronika-link);
+}
+
+.case--energotronika .case__media {
+  flex: 0 1 513px;
+  box-shadow: var(--home-card-shadow);
+}
+
+.case--energotronika .case__media img {
+  width: 100%;
+  height: auto;
+}
+
 /* Kaspersky: dark strip across the whole screen */
 
 .case--kaspersky {
@@ -262,20 +290,38 @@
 @media (max-width: 1023px) {
   .case__inner,
   .case--ozon .case__inner,
-  .case--kaspersky .case__inner {
+  .case--kaspersky .case__inner,
+  .case--energotronika .case__inner {
     flex-direction: column;
     align-items: stretch;
     gap: 48px;
   }
 
   .case--ozon .case__text,
-  .case--kaspersky .case__text {
+  .case--kaspersky .case__text,
+  .case--energotronika .case__text {
     flex: none;
     max-width: 590px;
   }
 
-  .case--ozon .case__inner {
+  .case--ozon .case__inner,
+  .case--energotronika .case__inner {
     min-height: 0;
+  }
+
+  .case--energotronika .case__text {
+    align-self: auto;
+  }
+
+  .case--energotronika .case__media {
+    flex: none;
+    width: 100%;
+    max-width: 513px;
+    margin-inline: auto;
+  }
+
+  .case--energotronika {
+    padding-bottom: 80px;
   }
 
   .case--ozon .case__media {
@@ -305,8 +351,6 @@
 
 @media (max-width: 767px) {
   .hero {
-    background-size: 100% 100%;
-    background-position: 0 0;
     padding-block: 120px 48px;
   }
 
@@ -343,7 +387,8 @@
     font-size: 20px;
   }
 
-  .case--ozon {
+  .case--ozon,
+  .case--energotronika {
     padding-block: 56px;
   }
 
