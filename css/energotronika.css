@@ -1,7 +1,7 @@
-/* Energotronika case study (Figma node 2234:20813, frame width 1024) */
+/* Energotronika case study (Figma node 2234:20813, frame width 1280) */
 
 :root {
-  --content-max: 944px;
+  --content-max: 1200px;
 
   --font-exo: "Exo 2", system-ui, sans-serif;
   --font-source-serif: "Source Serif 4", Georgia, serif;
@@ -135,9 +135,10 @@
 .e-hero__image {
   position: absolute;
   top: 0;
-  /* The image ends 16 px before the right edge of the column */
-  right: 16px;
-  width: 323px;
+  /* 445×259, ends 20 px before the right edge of the column.
+     Narrower on 1024–1279 so it stays clear of the title and the lead. */
+  right: 20px;
+  width: min(445px, calc(100% - 655px));
   height: auto;
 }
 
@@ -202,9 +203,11 @@
   margin-top: 20px;
 }
 
+/* Text column on the left, quote or stat on the right (387 / 385 px wide, flush right) */
 .e-split {
   display: flex;
-  gap: 100px;
+  justify-content: space-between;
+  gap: 60px;
 }
 
 .e-split--quote {
@@ -218,7 +221,7 @@
 }
 
 .e-quote {
-  flex: 1 1 0;
+  flex: 0 1 387px;
   min-width: 0;
   font-size: 24px;
   line-height: 1.375;
@@ -237,7 +240,7 @@
 }
 
 .e-stat {
-  flex: 1 1 0;
+  flex: 0 1 385px;
   min-width: 0;
 }
 
@@ -495,6 +498,8 @@
 @media (max-width: 1023px) {
   .e-hero__image {
     position: static;
+    width: 445px;
+    max-width: 100%;
     margin-bottom: 24px;
   }
 
@@ -509,6 +514,11 @@
 
   .e-split--quote {
     align-items: flex-start;
+  }
+
+  .e-quote,
+  .e-stat {
+    flex: none;
   }
 
   .e-quote {
