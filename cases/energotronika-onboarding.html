@@ -150,6 +150,7 @@
             <img class="e-ill__arrow" src="../img/energotronika/arrow-1.svg" width="198" height="257" alt="">
             <figcaption class="e-ill__caption"><p>I&nbsp;structured the&nbsp;setup into&nbsp;five main steps while supporting multiple metering points, devices, and&nbsp;utility systems.</p></figcaption>
             <span class="e-ill__lensbox" aria-hidden="true"><span class="e-ill__lens"><img src="../img/energotronika/decision-1.webp" width="624" height="421" alt="" loading="lazy"></span></span>
+            <button class="e-ill__toggle" type="button" aria-pressed="false" aria-label="Show the whole screen without dimming"></button>
           </figure>
         </div>
 
@@ -161,6 +162,7 @@
             <img class="e-ill__arrow" src="../img/energotronika/arrow-2.svg" width="121" height="146" alt="">
             <figcaption class="e-ill__caption"><p>Optional settings could be skipped and&nbsp;completed later, allowing users to&nbsp;move forward without having every technical detail available.</p></figcaption>
             <span class="e-ill__lensbox" aria-hidden="true"><span class="e-ill__lens"><img src="../img/energotronika/decision-2.webp" width="624" height="421" alt="" loading="lazy"></span></span>
+            <button class="e-ill__toggle" type="button" aria-pressed="false" aria-label="Show the whole screen without dimming"></button>
           </figure>
         </div>
 
@@ -172,6 +174,7 @@
             <img class="e-ill__arrow" src="../img/energotronika/arrow-3.svg" width="145" height="262" alt="">
             <figcaption class="e-ill__caption"><p>I&nbsp;grouped related diagnostic alerts, allowing users to&nbsp;enable multiple settings in&nbsp;a&nbsp;single action.</p></figcaption>
             <span class="e-ill__lensbox" aria-hidden="true"><span class="e-ill__lens"><img src="../img/energotronika/decision-3.webp" width="624" height="421" alt="" loading="lazy"></span></span>
+            <button class="e-ill__toggle" type="button" aria-pressed="false" aria-label="Show the whole screen without dimming"></button>
           </figure>
         </div>
 
@@ -183,6 +186,7 @@
             <img class="e-ill__arrow" src="../img/energotronika/arrow-4.svg" width="184" height="104" alt="">
             <figcaption class="e-ill__caption"><p>The&nbsp;wizard and&nbsp;main settings interface shared the&nbsp;same information architecture and&nbsp;interaction patterns.</p><p>Users could learn the&nbsp;interface during onboarding and&nbsp;reuse that knowledge when configuring equipment later.</p></figcaption>
             <span class="e-ill__lensbox" aria-hidden="true"><span class="e-ill__lens"><img src="../img/energotronika/decision-4.webp" width="624" height="432" alt="" loading="lazy"></span></span>
+            <button class="e-ill__toggle" type="button" aria-pressed="false" aria-label="Show the whole screen without dimming"></button>
           </figure>
         </div>
       </div>
@@ -228,5 +232,18 @@
       </ul>
     </div>
   </footer>
+  <script>
+    // Lens on the Design Decisions illustrations: hover opens it on desktop (CSS),
+    // the button toggles it on tap and from the keyboard.
+    document.querySelectorAll('.e-ill__toggle').forEach(function (button) {
+      var figure = button.closest('.e-ill');
+      function setOpen(open) {
+        figure.classList.toggle('is-open', open);
+        button.setAttribute('aria-pressed', String(open));
+      }
+      button.addEventListener('click', function () { setOpen(!figure.classList.contains('is-open')); });
+      figure.addEventListener('mouseleave', function () { setOpen(false); });
+    });
+  </script>
 </body>
 </html>

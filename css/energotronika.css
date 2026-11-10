@@ -304,18 +304,21 @@
 
 .e-ill--1 {
   --lx: -294; --ly: -61; --lw: 625; --lh: 625;
+  --lx-open: -1393.5; --ly-open: -1160.5; --ld-open: 2824;
   --ax: 329.1; --ay: 276.1;
   --cx: 563; --cy: 499; --cw: 639;
 }
 
 .e-ill--2 {
   --lx: 210; --ly: -370; --lw: 800; --lh: 800;
+  --lx-open: -470; --ly-open: -1050; --ld-open: 2160;
   --ax: 726.6; --ay: 406.4;
   --cx: 559; --cy: 557; --cw: 639;
 }
 
 .e-ill--3 {
   --lx: 278; --ly: 94; --lw: 500; --lh: 500;
+  --lx-open: -396; --ly-open: -580; --ld-open: 1848;
   --ax: 274.7; --ay: 462;
   --cx: 478; --cy: 634; --cw: 639;
 }
@@ -326,6 +329,7 @@
   --clip-x: 343;
   --clip-w: 906;
   --lx: 99; --ly: 229; --lw: 547; --lh: 500;
+  --lx-open: -637.5; --ly-open: -531; --ld-open: 2020;
   --ax: 133.1; --ay: 500.2;
   --cx: 743; --cy: 78; --cw: 485;
 }
@@ -394,18 +398,89 @@
   width: calc(var(--lw) * var(--u));
   height: calc(var(--lh) * var(--u));
   overflow: hidden;
-  border: calc(var(--ring) * var(--u)) solid var(--e-red);
   border-radius: 9999px;
+}
+
+/* Red ring inside the lens edge (a shadow, not a border: browsers round border widths) */
+.e-ill__lens::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  box-shadow: inset 0 0 0 calc(var(--ring) * var(--u)) var(--e-red);
 }
 
 /* The same screenshot, kept in place while the lens moves over it */
 .e-ill__lens img {
   position: absolute;
-  left: calc((var(--lx) + var(--ring)) * var(--u) * -1);
-  top: calc((var(--ly) + var(--ring)) * var(--u) * -1);
+  left: calc(var(--lx) * var(--u) * -1);
+  top: calc(var(--ly) * var(--u) * -1);
   width: calc(var(--fw) * var(--u));
   max-width: none;
   height: calc(var(--fh) * var(--u));
+}
+
+/*
+ * Open state: the lens grows from its place until it covers the whole dimmed
+ * area and the ring leaves the frame (--*-open: a circle around the lens
+ * centre that reaches the farthest corner). Hover on desktop, the toggle
+ * button on touch screens and from the keyboard.
+ */
+
+.e-ill__lens,
+.e-ill__lens img {
+  transition-property: left, top, width, height;
+  transition-duration: 0.5s;
+  transition-timing-function: ease-in-out;
+}
+
+.e-ill.is-open {
+  --lx: var(--lx-open);
+  --ly: var(--ly-open);
+  --lw: var(--ld-open);
+  --lh: var(--ld-open);
+}
+
+@media (hover: hover) {
+  .e-ill:hover {
+    --lx: var(--lx-open);
+    --ly: var(--ly-open);
+    --lw: var(--ld-open);
+    --lh: var(--ld-open);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .e-ill__lens,
+  .e-ill__lens img {
+    transition: none;
+  }
+}
+
+.e-ill__toggle {
+  position: absolute;
+  z-index: 5;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: calc(var(--fh) * var(--u));
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.e-ill__toggle:focus-visible {
+  outline: 2px solid var(--color-white);
+  outline-offset: 4px;
+}
+
+@media (hover: hover) {
+  .e-ill__toggle {
+    cursor: default;
+  }
 }
 
 /* Tablet */
