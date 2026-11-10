@@ -1,0 +1,515 @@
+/* Energotronika case study (Figma node 2234:20813, frame width 1024) */
+
+:root {
+  --content-max: 944px;
+
+  --font-exo: "Exo 2", system-ui, sans-serif;
+  --font-source-serif: "Source Serif 4", Georgia, serif;
+
+  --e-blue: #1d4b8d;
+  --e-red: #ef3642;
+  --e-muted: #d5d5d5;
+  --e-eyebrow: #eefbff;
+  --e-quote: rgba(19, 19, 19, 0.65);
+  --e-link: #19bcee;
+  --e-caption: #f0f0f0;
+  --e-dim: rgba(29, 75, 141, 0.8);
+
+  /* Text column of the mockup (622–626 px) */
+  --e-col: 623px;
+  --e-section-gap: 60px;
+  --e-block-gap: 34px;
+}
+
+.energo {
+  display: flex;
+  flex-direction: column;
+  gap: var(--e-section-gap);
+  padding-bottom: var(--e-section-gap);
+  font-family: var(--font-source-serif);
+  color: var(--color-black);
+}
+
+/* Sections alternate white and blue; blue ones have 40 px inner padding */
+
+.e-section--blue {
+  background: var(--e-blue);
+  color: var(--color-white);
+  padding-block: 40px;
+}
+
+.e-stack {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--e-block-gap);
+}
+
+.e-stack > * {
+  max-width: 100%;
+}
+
+.e-col {
+  width: var(--e-col);
+  max-width: 100%;
+}
+
+/* Type */
+
+.e-h2 {
+  font-family: var(--font-exo);
+  font-weight: 600;
+  font-size: 40px;
+  line-height: 1.2;
+}
+
+.e-h3 {
+  font-family: var(--font-exo);
+  font-weight: 600;
+  font-size: 20px;
+  line-height: 1.2;
+}
+
+.e-h3--accent {
+  color: var(--e-red);
+}
+
+/* Body text: 14 px in the mockup, 15 px at the designer's request */
+.e-text {
+  font-size: 15px;
+  line-height: 1.36;
+}
+
+.e-text--paras p + p {
+  margin-top: 11px;
+}
+
+.e-text--strong {
+  font-weight: 600;
+}
+
+.e-link {
+  color: var(--e-link);
+  text-decoration-thickness: 0.08em;
+  transition: opacity 0.15s;
+}
+
+.e-link:hover {
+  opacity: 0.8;
+}
+
+/* Heading + text */
+
+.e-block {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.e-block--close {
+  gap: 8px;
+}
+
+.e-columns {
+  display: grid;
+  width: 100%;
+}
+
+.e-columns--3 {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 100px;
+}
+
+.e-columns--4 {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 20px;
+}
+
+/* Hero */
+
+.e-hero {
+  padding-bottom: 80px;
+}
+
+.e-hero__inner {
+  position: relative;
+}
+
+.e-hero__image {
+  position: absolute;
+  top: 0;
+  /* The image ends 16 px before the right edge of the column */
+  right: 16px;
+  width: 323px;
+  height: auto;
+}
+
+.e-hero__text {
+  position: relative;
+  padding-top: 26px;
+}
+
+.e-hero__eyebrow {
+  font-family: var(--font-exo);
+  font-size: 24px;
+  line-height: 1.2;
+  text-transform: uppercase;
+  color: var(--e-eyebrow);
+}
+
+.e-hero__title {
+  max-width: 635px;
+  margin-top: 16px;
+  font-family: var(--font-exo);
+  font-weight: 600;
+  font-size: 40px;
+  line-height: 1.2;
+}
+
+.e-hero__lead {
+  max-width: 618px;
+  margin-top: 40px;
+  font-size: 24px;
+  line-height: 1.375;
+  color: var(--e-muted);
+}
+
+/* Role / Team / Responsibilities / Key result: 12 → 15 px at the designer's request */
+.e-meta {
+  max-width: 543px;
+  margin-top: 50px;
+  font-size: 15px;
+  line-height: 1.36;
+}
+
+.e-meta dt,
+.e-meta dd {
+  display: inline;
+  margin: 0;
+}
+
+.e-meta dt,
+.e-meta__label {
+  font-family: var(--font-exo);
+  text-transform: uppercase;
+  color: var(--e-muted);
+}
+
+.e-meta--result {
+  margin-top: 44px;
+}
+
+.e-meta--result .e-meta__label {
+  color: var(--e-red);
+}
+
+/* Context & Challenge: text column + pull-quote */
+
+.e-h2--tight + * {
+  margin-top: 20px;
+}
+
+.e-split {
+  display: flex;
+  gap: 100px;
+}
+
+.e-split--quote {
+  align-items: center;
+}
+
+.e-split--quote .e-col {
+  display: flex;
+  flex-direction: column;
+  gap: var(--e-block-gap);
+}
+
+.e-quote {
+  flex: 1 1 0;
+  min-width: 0;
+  font-size: 24px;
+  line-height: 1.375;
+  color: var(--e-quote);
+}
+
+/* Validation & Learnings */
+
+.e-split--stat {
+  align-items: flex-start;
+  width: 100%;
+}
+
+.e-block--paras {
+  gap: 12px;
+}
+
+.e-stat {
+  flex: 1 1 0;
+  min-width: 0;
+}
+
+.e-stat__value {
+  display: block;
+  font-size: 48px;
+  line-height: 1.36;
+}
+
+.e-stat__label {
+  display: block;
+  font-size: 20px;
+  line-height: 1.36;
+}
+
+.e-metrics {
+  padding-left: 1.4em;
+  list-style: decimal;
+}
+
+/* Design Decisions: title on the left, illustration on the right */
+
+.e-decision {
+  display: flex;
+  align-items: flex-start;
+  gap: 19px;
+  width: 100%;
+}
+
+.e-decision__title {
+  flex: 0 0 301px;
+}
+
+/*
+ * Illustration: clean screenshot, dimming overlay, dashed arrow, caption,
+ * and a "lens" on top: a round window showing the same screenshot undimmed.
+ * Geometry is taken from the 1280×864 Figma frame (the fourth is 1249×864)
+ * and given in frame pixels; --u turns one frame pixel into container units,
+ * so the whole composition scales with the illustration width.
+ */
+
+.e-ill {
+  --fw: 1280;
+  --fh: 864;
+  /* Area that gets dimmed (the right screen in illustration 4) */
+  --clip-x: 0;
+  --clip-w: var(--fw);
+  --ring: 5;
+  --u: calc(100cqw / var(--fw));
+
+  position: relative;
+  isolation: isolate;
+  flex: 1 1 0;
+  min-width: 0;
+  container-type: inline-size;
+}
+
+.e-ill--1 {
+  --lx: -294; --ly: -61; --lw: 625; --lh: 625;
+  --ax: 329.1; --ay: 276.1;
+  --cx: 563; --cy: 499; --cw: 639;
+}
+
+.e-ill--2 {
+  --lx: 210; --ly: -370; --lw: 800; --lh: 800;
+  --ax: 726.6; --ay: 406.4;
+  --cx: 559; --cy: 557; --cw: 639;
+}
+
+.e-ill--3 {
+  --lx: 278; --ly: 94; --lw: 500; --lh: 500;
+  --ax: 274.7; --ay: 462;
+  --cx: 478; --cy: 634; --cw: 639;
+}
+
+.e-ill--4 {
+  --fw: 1249;
+  /* The right screen starts after its 4 px black border at x = 339 */
+  --clip-x: 343;
+  --clip-w: 906;
+  --lx: 99; --ly: 229; --lw: 547; --lh: 500;
+  --ax: 133.1; --ay: 500.2;
+  --cx: 743; --cy: 78; --cw: 485;
+}
+
+/* Height from the frame ratio: the WebP height is rounded to whole pixels */
+.e-ill__shot {
+  width: 100%;
+  height: calc(var(--fh) * var(--u));
+}
+
+.e-ill__dim,
+.e-ill__lensbox {
+  position: absolute;
+  top: 0;
+  left: calc(var(--clip-x) * var(--u));
+  width: calc(var(--clip-w) * var(--u));
+  height: calc(var(--fh) * var(--u));
+}
+
+.e-ill__dim {
+  z-index: 1;
+  background: var(--e-dim);
+}
+
+.e-ill__arrow {
+  position: absolute;
+  z-index: 2;
+  left: calc(var(--ax) * var(--u));
+  top: calc(var(--ay) * var(--u));
+  /* Natural size of the SVG in frame pixels */
+  width: calc(var(--aw, 0) * var(--u));
+  height: auto;
+}
+
+.e-ill--1 .e-ill__arrow { --aw: 198; }
+.e-ill--2 .e-ill__arrow { --aw: 121; }
+.e-ill--3 .e-ill__arrow { --aw: 145; }
+.e-ill--4 .e-ill__arrow { --aw: 184; }
+
+.e-ill__caption {
+  position: absolute;
+  z-index: 3;
+  left: calc(var(--cx) * var(--u));
+  top: calc(var(--cy) * var(--u));
+  width: calc(var(--cw) * var(--u));
+  font-size: calc(36 * var(--u));
+  line-height: 1.36;
+  color: var(--e-caption);
+}
+
+.e-ill__caption p + p {
+  margin-top: 1.36em;
+}
+
+/* The lens sits above the caption and the arrow: when it grows, it covers them */
+.e-ill__lensbox {
+  z-index: 4;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.e-ill__lens {
+  position: absolute;
+  left: calc((var(--lx) - var(--clip-x)) * var(--u));
+  top: calc(var(--ly) * var(--u));
+  width: calc(var(--lw) * var(--u));
+  height: calc(var(--lh) * var(--u));
+  overflow: hidden;
+  border: calc(var(--ring) * var(--u)) solid var(--e-red);
+  border-radius: 9999px;
+}
+
+/* The same screenshot, kept in place while the lens moves over it */
+.e-ill__lens img {
+  position: absolute;
+  left: calc((var(--lx) + var(--ring)) * var(--u) * -1);
+  top: calc((var(--ly) + var(--ring)) * var(--u) * -1);
+  width: calc(var(--fw) * var(--u));
+  max-width: none;
+  height: calc(var(--fh) * var(--u));
+}
+
+/* Tablet */
+
+@media (max-width: 1023px) {
+  .e-hero__image {
+    position: static;
+    margin-bottom: 24px;
+  }
+
+  .e-hero__text {
+    padding-top: 0;
+  }
+
+  .e-split {
+    flex-direction: column;
+    gap: var(--e-block-gap);
+  }
+
+  .e-split--quote {
+    align-items: flex-start;
+  }
+
+  .e-quote {
+    max-width: var(--e-col);
+  }
+
+  .e-columns--3 {
+    gap: 40px;
+  }
+
+  .e-columns--4 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--e-block-gap) 40px;
+  }
+
+  .e-decision {
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  .e-decision__title {
+    flex: none;
+  }
+
+  .e-ill {
+    flex: none;
+    width: 100%;
+  }
+}
+
+/* Phone */
+
+@media (max-width: 767px) {
+  .e-hero {
+    padding-bottom: 56px;
+  }
+
+  .e-hero__image {
+    width: 260px;
+  }
+
+  .e-hero__eyebrow {
+    font-size: 20px;
+  }
+
+  .e-hero__title,
+  .e-h2 {
+    font-size: 32px;
+  }
+
+  .e-hero__lead,
+  .e-quote {
+    font-size: 20px;
+  }
+
+  .e-meta {
+    margin-top: 40px;
+  }
+
+  .e-meta--result {
+    margin-top: 24px;
+  }
+
+  .e-columns--3,
+  .e-columns--4 {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 24px;
+  }
+
+  .e-stat__value {
+    font-size: 40px;
+  }
+
+  /* Caption goes under the picture, the arrow is hidden */
+  .e-ill__arrow {
+    display: none;
+  }
+
+  .e-ill__caption {
+    position: static;
+    width: auto;
+    margin-top: 12px;
+    font-size: 17px;
+    line-height: 1.4;
+  }
+}

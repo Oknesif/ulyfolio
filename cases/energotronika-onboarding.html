@@ -1,0 +1,232 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Energotronika Onboarding — Case Study by Ulyana Fisenko</title>
+  <meta name="description" content="Designing and validating a self-service onboarding wizard for a complex B2B energy monitoring platform: research, UX strategy, key design decisions and usability testing.">
+
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Ulyana Fisenko — Portfolio">
+  <meta property="og:title" content="Energotronika: From Complex Configuration to Self-Service Onboarding — Case Study">
+  <meta property="og:description" content="A guided setup experience for an energy monitoring platform: 5 out of 5 participants configured their first metering unit without assistance.">
+  <meta property="og:url" content="https://ulyanafisenko.com/cases/energotronika-onboarding.html">
+  <link rel="canonical" href="https://ulyanafisenko.com/cases/energotronika-onboarding.html">
+  <meta property="og:image" content="https://ulyanafisenko.com/og/energotronika-onboarding.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Exo+2:wght@400;600&family=Hind+Madurai:wght@300;400;700&family=Lora:ital@1&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap">
+  <link rel="stylesheet" href="../css/base.css">
+  <link rel="stylesheet" href="../css/energotronika.css">
+  <!-- GoatCounter analytics, no cookies; skips file:// and localhost -->
+  <script data-goatcounter="https://ulyanafisenko.goatcounter.com/count"
+          async src="https://gc.zgo.at/count.v5.js"
+          crossorigin="anonymous"
+          integrity="sha384-atnOLvQb9t+jTSipvd75X2yginT4PjVbqDdlJAmxMm+wYElFmeR6EmLP5bYeoRVQ"></script>
+</head>
+<body>
+  <header class="site-header site-header--case">
+    <div class="container site-header__inner">
+      <a class="nav-link back-link" href="../index.html"><img src="../img/icons/arrow-left.svg" width="20" height="20" alt=""><span>Back</span><span class="nav-link__light">to&nbsp;portfolio</span></a>
+    </div>
+  </header>
+
+  <main class="energo">
+    <section class="e-section e-section--blue e-hero">
+      <div class="container e-hero__inner">
+        <img class="e-hero__image" src="../img/energotronika/hero-cloud.webp" width="323" height="188" alt="">
+        <div class="e-hero__text">
+          <p class="e-hero__eyebrow">Energotronika</p>
+          <h1 class="e-hero__title">From&nbsp;Complex Configuration to&nbsp;Self-Service Onboarding</h1>
+          <p class="e-hero__lead">Designing and&nbsp;validating a&nbsp;self-service onboarding experience for&nbsp;a&nbsp;complex B2B energy monitoring platform.</p>
+          <dl class="e-meta">
+            <div><dt>Role</dt> <dd>Product Designer</dd></div>
+            <div><dt>Team</dt> <dd>Product Designer, Project Manager, Developer</dd></div>
+            <div><dt>Responsibilities</dt> <dd>UX Research, Information Architecture, User Flows, Prototyping, UI Design, Usability Testing, Design QA</dd></div>
+          </dl>
+          <p class="e-meta e-meta--result"><span class="e-meta__label">Key result</span> All participants successfully completed the&nbsp;setup scenario without moderator assistance.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="e-section" aria-labelledby="context-title">
+      <div class="container">
+        <h2 class="e-h2 e-h2--tight" id="context-title">Context &amp; Challenge</h2>
+        <div class="e-split e-split--quote">
+          <div class="e-col">
+            <div class="e-block">
+              <h3 class="e-h3">Reducing Time to&nbsp;Value</h3>
+              <div class="e-text e-text--paras">
+                <p>Energotronika is a&nbsp;B2B platform that helps property management companies monitor heating, water, and&nbsp;electricity systems across residential buildings.</p>
+                <p>Before using the&nbsp;platform, customers must configure buildings, metering equipment, communication settings, alerts, and&nbsp;access permissions.</p>
+              </div>
+            </div>
+            <div class="e-block">
+              <h3 class="e-h3">The&nbsp;Problem</h3>
+              <div class="e-text e-text--paras">
+                <p>Despite detailed documentation, users struggled with&nbsp;the&nbsp;setup and&nbsp;repeatedly relied on&nbsp;account managers. Some potential customers even left for&nbsp;competitors before getting started.</p>
+                <p>This created a&nbsp;growing support workload and&nbsp;increased customer onboarding costs.</p>
+              </div>
+            </div>
+          </div>
+          <p class="e-quote">Design a&nbsp;self-service setup experience that reduces time to&nbsp;value and&nbsp;helps users configure new buildings independently.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="e-section e-section--blue" aria-labelledby="research-title">
+      <div class="container e-stack">
+        <h2 class="e-h2" id="research-title">Research</h2>
+        <div class="e-block e-col">
+          <h3 class="e-h3">Understanding the&nbsp;Barriers to&nbsp;Self-Service</h3>
+          <div class="e-text">
+            <p>I&nbsp;conducted 6&nbsp;interviews with&nbsp;property management company owners, 2&nbsp;interviews with&nbsp;account managers, and&nbsp;analyzed recurring support requests.</p>
+            <p>The&nbsp;research revealed three key issues:</p>
+          </div>
+        </div>
+        <ul class="e-columns e-columns--3">
+          <li class="e-block">
+            <h3 class="e-h3">Fragmented Navigation</h3>
+            <p class="e-text">Settings were scattered across different sections, making the&nbsp;configuration <a class="e-link" href="../img/energotronika/old-setup-guide.webp" target="_blank" rel="noopener">process<span class="visually-hidden"> (the&nbsp;old setup guide, opens in&nbsp;a&nbsp;new tab)</span></a> difficult to&nbsp;follow.</p>
+          </li>
+          <li class="e-block">
+            <h3 class="e-h3">Limited Technical Expertise</h3>
+            <p class="e-text">Many customers were business managers rather than engineering specialists, contrary to&nbsp;the&nbsp;team's initial assumptions.</p>
+          </li>
+          <li class="e-block">
+            <h3 class="e-h3">Lack of&nbsp;Guidance</h3>
+            <p class="e-text">The&nbsp;interface provided little feedback on&nbsp;setup progress or&nbsp;what users should do next.</p>
+          </li>
+        </ul>
+        <div class="e-block e-col">
+          <h3 class="e-h3 e-h3--accent">Key Insight</h3>
+          <p class="e-text e-text--strong">Simply reorganizing the&nbsp;settings wasn't enough. We needed a&nbsp;guided experience that would help users complete complex tasks while learning how the&nbsp;product works.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="e-section" aria-labelledby="strategy-title">
+      <div class="container e-stack">
+        <h2 class="e-h2" id="strategy-title">UX Strategy</h2>
+        <div class="e-block e-col">
+          <h3 class="e-h3">Learning Through Configuration</h3>
+          <p class="e-text">Based on&nbsp;the&nbsp;research, I&nbsp;defined four design principles:</p>
+        </div>
+        <ul class="e-columns e-columns--4">
+          <li class="e-block e-block--close">
+            <h3 class="e-h3">Step-by-Step Guide</h3>
+            <p class="e-text">Break complex configuration into&nbsp;manageable steps.</p>
+          </li>
+          <li class="e-block e-block--close">
+            <h3 class="e-h3">Learning by&nbsp;Doing</h3>
+            <p class="e-text">Reuse the&nbsp;main product's structure.</p>
+          </li>
+          <li class="e-block e-block--close">
+            <h3 class="e-h3">Flexible Setup</h3>
+            <p class="e-text">Allow users to&nbsp;skip nonessential settings.</p>
+          </li>
+          <li class="e-block e-block--close">
+            <h3 class="e-h3">Contextual Help</h3>
+            <p class="e-text">Explain technical parameters directly within the&nbsp;interface.</p>
+          </li>
+        </ul>
+        <p class="e-text e-col">I&nbsp;redesigned the&nbsp;information architecture, mapped user flows, and&nbsp;created a&nbsp;five-step wizard with&nbsp;branching paths for&nbsp;different equipment configurations.</p>
+      </div>
+    </section>
+
+    <section class="e-section e-section--blue" aria-labelledby="decisions-title">
+      <div class="container e-stack">
+        <h2 class="e-h2" id="decisions-title">Design Decisions</h2>
+
+        <div class="e-decision">
+          <h3 class="e-h3 e-decision__title">1. Five Steps, Multiple Configurations</h3>
+          <figure class="e-ill e-ill--1">
+            <img class="e-ill__shot" src="../img/energotronika/decision-1.webp" width="624" height="421" alt="Setup wizard in Russian, step 2 of 5, communication with the node: the five steps are listed on the left, and the form on the right adapts its fields to the selected device." loading="lazy">
+            <span class="e-ill__dim"></span>
+            <img class="e-ill__arrow" src="../img/energotronika/arrow-1.svg" width="198" height="257" alt="">
+            <figcaption class="e-ill__caption"><p>I&nbsp;structured the&nbsp;setup into&nbsp;five main steps while supporting multiple metering points, devices, and&nbsp;utility systems.</p></figcaption>
+            <span class="e-ill__lensbox" aria-hidden="true"><span class="e-ill__lens"><img src="../img/energotronika/decision-1.webp" width="624" height="421" alt="" loading="lazy"></span></span>
+          </figure>
+        </div>
+
+        <div class="e-decision">
+          <h3 class="e-h3 e-decision__title">2. Non-Blocking Setup</h3>
+          <figure class="e-ill e-ill--2">
+            <img class="e-ill__shot" src="../img/energotronika/decision-2.webp" width="624" height="421" alt="Last wizard step in Russian, access permissions: users can add accounts right away or skip the step and do it later." loading="lazy">
+            <span class="e-ill__dim"></span>
+            <img class="e-ill__arrow" src="../img/energotronika/arrow-2.svg" width="121" height="146" alt="">
+            <figcaption class="e-ill__caption"><p>Optional settings could be skipped and&nbsp;completed later, allowing users to&nbsp;move forward without having every technical detail available.</p></figcaption>
+            <span class="e-ill__lensbox" aria-hidden="true"><span class="e-ill__lens"><img src="../img/energotronika/decision-2.webp" width="624" height="421" alt="" loading="lazy"></span></span>
+          </figure>
+        </div>
+
+        <div class="e-decision">
+          <h3 class="e-h3 e-decision__title">3. Grouped Technical Settings</h3>
+          <figure class="e-ill e-ill--3">
+            <img class="e-ill__shot" src="../img/energotronika/decision-3.webp" width="624" height="421" alt="Diagnostics step of the wizard in Russian: alerts for lost connection, sudden consumption changes, contract violations, calibration deadlines and emergencies are switched on with checkboxes in one place." loading="lazy">
+            <span class="e-ill__dim"></span>
+            <img class="e-ill__arrow" src="../img/energotronika/arrow-3.svg" width="145" height="262" alt="">
+            <figcaption class="e-ill__caption"><p>I&nbsp;grouped related diagnostic alerts, allowing users to&nbsp;enable multiple settings in&nbsp;a&nbsp;single action.</p></figcaption>
+            <span class="e-ill__lensbox" aria-hidden="true"><span class="e-ill__lens"><img src="../img/energotronika/decision-3.webp" width="624" height="421" alt="" loading="lazy"></span></span>
+          </figure>
+        </div>
+
+        <div class="e-decision">
+          <h3 class="e-h3 e-decision__title">4. One Structure, Two Purposes</h3>
+          <figure class="e-ill e-ill--4">
+            <img class="e-ill__shot" src="../img/energotronika/decision-4.webp" width="624" height="432" alt="Side by side, in Russian: the setup wizard with its five steps, and the main settings screen of a configured node, whose sidebar repeats the same sections next to the consumption chart and data table." loading="lazy">
+            <span class="e-ill__dim"></span>
+            <img class="e-ill__arrow" src="../img/energotronika/arrow-4.svg" width="184" height="104" alt="">
+            <figcaption class="e-ill__caption"><p>The&nbsp;wizard and&nbsp;main settings interface shared the&nbsp;same information architecture and&nbsp;interaction patterns.</p><p>Users could learn the&nbsp;interface during onboarding and&nbsp;reuse that knowledge when configuring equipment later.</p></figcaption>
+            <span class="e-ill__lensbox" aria-hidden="true"><span class="e-ill__lens"><img src="../img/energotronika/decision-4.webp" width="624" height="432" alt="" loading="lazy"></span></span>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="e-section e-validation" aria-labelledby="validation-title">
+      <div class="container e-stack">
+        <h2 class="e-h2" id="validation-title">Validation &amp; Learnings</h2>
+        <div class="e-split e-split--stat">
+          <div class="e-block e-block--paras e-col">
+            <h3 class="e-h3">5&nbsp;Out of&nbsp;5&nbsp;Participants Completed the&nbsp;Setup</h3>
+            <p class="e-text">I&nbsp;conducted usability testing with&nbsp;five participants to&nbsp;evaluate whether users could independently configure their first metering unit.</p>
+            <p class="e-text">All participants completed the&nbsp;scenario without moderator assistance. Only minor wording adjustments were needed after testing.</p>
+          </div>
+          <p class="e-stat"><span class="e-stat__value">100%</span> <span class="e-stat__label">Task Completion Rate (5/5)</span></p>
+        </div>
+        <div class="e-block e-block--paras e-col">
+          <h3 class="e-h3">Project Outcome</h3>
+          <p class="e-text">The&nbsp;redesigned experience was validated through usability testing but&nbsp;was not released in&nbsp;the&nbsp;live product.</p>
+          <p class="e-text">While the&nbsp;results supported the&nbsp;usability of&nbsp;the&nbsp;proposed solution, its impact on&nbsp;customer behavior and&nbsp;business metrics remains unverified.</p>
+          <div class="e-text">
+            <p>If&nbsp;implemented, I&nbsp;would track:</p>
+            <ol class="e-metrics">
+              <li>Time to&nbsp;Value&nbsp;— time to&nbsp;the&nbsp;first configured building.</li>
+              <li>Self-Service Setup Rate&nbsp;— share of&nbsp;setups completed without assistance.</li>
+              <li>Support Requests per&nbsp;Setup&nbsp;— support requests per&nbsp;configuration.</li>
+            </ol>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer site-footer--case">
+    <div class="container site-footer__inner">
+      <p class="site-footer__back"><a class="nav-link back-link" href="../index.html"><img src="../img/icons/arrow-left.svg" width="20" height="20" alt=""><span>Back</span><span class="nav-link__light">to&nbsp;portfolio</span></a><span class="nav-link nav-link__light">&nbsp;or</span></p>
+      <h2 class="site-footer__title">Let's work together</h2>
+      <p class="site-footer__text">I'm open to&nbsp;product design opportunities and&nbsp;freelance projects.</p>
+      <ul class="contacts">
+        <li><a class="nav-link" href="https://t.me/oknesifka" data-goatcounter-click="contact-telegram" data-goatcounter-title="Telegram" target="_blank" rel="noopener">Telegram<img src="../img/icons/arrow-up-right.svg" width="20" height="20" alt=""></a></li>
+        <li><a class="nav-link" href="mailto:ulyana.fisenko@gmail.com" data-goatcounter-click="contact-email" data-goatcounter-title="Email">Email<img src="../img/icons/arrow-up-right.svg" width="20" height="20" alt=""></a></li>
+        <li><a class="nav-link" href="https://www.linkedin.com/in/ulyana-fisenko/" data-goatcounter-click="contact-linkedin" data-goatcounter-title="LinkedIn" target="_blank" rel="noopener">LinkedIn<img src="../img/icons/arrow-up-right.svg" width="20" height="20" alt=""></a></li>
+      </ul>
+    </div>
+  </footer>
+</body>
+</html>
