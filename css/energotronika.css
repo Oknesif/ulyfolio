@@ -70,18 +70,13 @@
   line-height: 1.2;
 }
 
-.e-h3--accent {
-  color: var(--e-red);
-}
-
-/* Body text: 14 px in the mockup, 15 px at the designer's request */
 .e-text {
-  font-size: 15px;
+  font-size: 14px;
   line-height: 1.36;
 }
 
 .e-text--paras p + p {
-  margin-top: 11px;
+  margin-top: 10px;
 }
 
 .e-text--strong {
@@ -127,8 +122,10 @@
 
 /* Hero */
 
+/* 80 px in the mockup, but the Key result text sticks 15 px out of its frame there,
+   so the visible gap under it is 64 px */
 .e-hero {
-  padding-bottom: 80px;
+  padding-bottom: 64px;
 }
 
 .e-hero__inner {
@@ -174,11 +171,11 @@
   color: var(--e-muted);
 }
 
-/* Role / Team / Responsibilities / Key result: 12 → 15 px at the designer's request */
+/* Role / Team / Responsibilities / Key result */
 .e-meta {
   max-width: 543px;
   margin-top: 50px;
-  font-size: 15px;
+  font-size: 14px;
   line-height: 1.36;
 }
 
@@ -197,10 +194,6 @@
 
 .e-meta--result {
   margin-top: 44px;
-}
-
-.e-meta--result .e-meta__label {
-  color: var(--e-red);
 }
 
 /* Context & Challenge: text column + pull-quote */
@@ -324,7 +317,10 @@
 }
 
 .e-ill--4 {
+  /* The frame is 1249×864; the bottom 21 px (table rows) are cropped
+     to give the same 1280×864 proportions as the other three */
   --fw: 1249;
+  --fh: 843;
   /* The right screen starts after its 4 px black border at x = 339 */
   --clip-x: 343;
   --clip-w: 906;
@@ -457,9 +453,22 @@
   }
 }
 
-.e-ill__toggle {
+/* 4 px frame in the section colour over the picture edges, as in the mockup */
+.e-ill::after {
+  content: "";
   position: absolute;
   z-index: 5;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: calc(var(--fh) * var(--u));
+  box-shadow: inset 0 0 0 4px var(--e-blue);
+  pointer-events: none;
+}
+
+.e-ill__toggle {
+  position: absolute;
+  z-index: 6;
   top: 0;
   left: 0;
   width: 100%;
