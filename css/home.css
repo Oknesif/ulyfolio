@@ -1,4 +1,4 @@
-/* Home page (Figma node 2236:32409, frame width 1280) */
+/* Home page (Figma node 2338:6460, frame width 1280) */
 
 :root {
   --content-max: 1200px;
@@ -409,6 +409,17 @@
 
   .case__link {
     font-size: 20px;
+  }
+
+  /* Metrics: the 203 px first column plus a long label don't fit a phone */
+  .case__metrics li:not(:last-child) {
+    width: auto;
+    flex: none;
+    margin-right: 32px;
+  }
+
+  .metric__label {
+    white-space: normal;
   }
 
   .case--ozon,
