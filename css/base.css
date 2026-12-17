@@ -159,6 +159,12 @@ a:focus-visible {
   justify-content: flex-end;
 }
 
+.site-header--home .contacts {
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  row-gap: 8px;
+}
+
 /* Case studies: black bar, 104 px tall */
 .site-header--case {
   background: var(--color-black);
@@ -213,6 +219,11 @@ a:focus-visible {
 
 .site-footer .contacts .nav-link {
   gap: 2px;
+}
+
+/* Download CV: icon on the left, a bit further from the text */
+.site-footer .contacts .nav-link--download {
+  gap: 4px;
 }
 
 /* Case studies: "Back to portfolio or" above the title */

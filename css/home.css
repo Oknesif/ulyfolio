@@ -195,7 +195,7 @@
 }
 
 .case--energotronika .case__media {
-  flex: 0 1 513px;
+  flex: 0 1 512px;
   box-shadow: var(--home-card-shadow);
 }
 
@@ -255,15 +255,28 @@
 
 .about {
   background: var(--home-about-bg);
-  padding-block: 106px 175px;
+  padding-block: 60px 160px;
 }
 
 .about__inner {
   display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+/* Photo on the left, text on the right */
+.about__body {
+  display: flex;
+  align-items: flex-start;
   gap: 20px;
 }
 
-.about__title,
+.about__photo {
+  flex: none;
+  width: 486px;
+  height: auto;
+}
+
 .about__text {
   flex: 1 1 0;
   min-width: 0;
@@ -316,7 +329,7 @@
   .case--energotronika .case__media {
     flex: none;
     width: 100%;
-    max-width: 513px;
+    max-width: 512px;
     margin-inline: auto;
   }
 
@@ -347,11 +360,22 @@
     max-width: 622px;
     margin: 0 auto 40px;
   }
+
+  /* About: photo above the text */
+  .about__body {
+    flex-direction: column;
+    gap: 24px;
+  }
+
+  .about__photo {
+    width: 100%;
+    max-width: 486px;
+  }
 }
 
 @media (max-width: 767px) {
   .hero {
-    padding-block: 120px 48px;
+    padding-block: 152px 48px; /* header wraps into two lines */
   }
 
   .hero__inner {
@@ -400,9 +424,15 @@
     padding-block: 64px 80px;
   }
 
-  .about__inner {
-    flex-direction: column;
-    gap: 24px;
+  .about__photo {
+    max-width: none;
+  }
+
+  /* Header: Download CV on its own line above the contacts */
+  .site-header--home .contacts__cv {
+    flex-basis: 100%;
+    display: flex;
+    justify-content: flex-end;
   }
 }
 
